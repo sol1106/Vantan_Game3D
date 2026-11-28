@@ -126,10 +126,7 @@ crashlytics-build.properties
 /[Aa]ssets/InitTestScene*.unity.meta
 
 # Terrain Texture
-/[Aa]ssets/TerrainTexturesPackFree/TerrainTextures/GrassUV01.png
-/[Aa]ssets/TerrainTexturesPackFree/TerrainTextures/GrassUV01_N.png
-/[Aa]ssets/TerrainTexturesPackFree/TerrainTextures/GrassUV02.png
-/[Aa]ssets/TerrainTexturesPackFree/TerrainTextures/GrassUV02_N.png
+/[Aa]ssets/TerrainTexturesPackFree/TerrainTextures
 
 # Visual Scripting auto-generated files
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers/

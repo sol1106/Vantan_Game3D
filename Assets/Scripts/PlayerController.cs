@@ -181,6 +181,9 @@ public class PlayerController : SingletonMonoBehaviour<PlayerController>
         // 衝突したオブジェクトのTag名が「Diamond」だった場合
         if (other.CompareTag("Diamond"))
         {
+            // ログ確認
+            Debug.Log(other.gameObject.name + " / tag:" + other.tag);
+
             // ダイヤ取得
             if (DiamondCounter.Instance != null)
             {

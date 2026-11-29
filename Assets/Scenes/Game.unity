@@ -1241,6 +1241,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 3131037376433474444, guid: 6b4278e033714f940a71d1d9ac6ea29c, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 6563249608421146305, guid: 6b4278e033714f940a71d1d9ac6ea29c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 499.8809
@@ -1283,7 +1287,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7733019250277417044, guid: 6b4278e033714f940a71d1d9ac6ea29c, type: 3}
       propertyPath: m_UseGravity
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7733019250277417044, guid: 6b4278e033714f940a71d1d9ac6ea29c, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8329957594221663179, guid: 6b4278e033714f940a71d1d9ac6ea29c, type: 3}
       propertyPath: camTr
@@ -1555,34 +1563,14 @@ GameObject:
   m_Component:
   - component: {fileID: 2100354760}
   - component: {fileID: 2100354759}
-  - component: {fileID: 2100354758}
-  m_Layer: 0
+  - component: {fileID: 2100354761}
+  m_Layer: 3
   m_Name: Stage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
   m_IsActive: 1
---- !u!154 &2100354758
-TerrainCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2100354757}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 1
-  m_Enabled: 1
-  serializedVersion: 2
-  m_TerrainData: {fileID: 15600000, guid: 3a1dbf11718fd634aa696b2fc929e6e9, type: 2}
-  m_EnableTreeColliders: 1
 --- !u!218 &2100354759
 Terrain:
   m_ObjectHideFlags: 0
@@ -1638,6 +1626,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!154 &2100354761
+TerrainCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100354757}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_TerrainData: {fileID: 15600000, guid: 3a1dbf11718fd634aa696b2fc929e6e9, type: 2}
+  m_EnableTreeColliders: 1
 --- !u!1 &2131525214 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3131037376433474444, guid: 6b4278e033714f940a71d1d9ac6ea29c, type: 3}

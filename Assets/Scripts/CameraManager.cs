@@ -87,6 +87,15 @@ public class CameraManager : MonoBehaviour
         transform.position = disiredPos;
     }
 
+    // ==================================
+    // 5. キャラを動かしてみよう！
+    //                          カメラ入力を受け取る関数 記述部
+    // ==================================
+    // ↓↓↓ここから
+
+    // ↑↑↑ここまで
+
+#if false
     /// <summary>
     /// Input Systemからカメラ入力が送られてきた時に呼び出されるメソッド
     /// </summary>
@@ -95,6 +104,7 @@ public class CameraManager : MonoBehaviour
     {
         lookInput = context.ReadValue<Vector2>();
     }
+#endif
 
     /// <summary>
     /// カーソルロックを行うメソッド

@@ -88,8 +88,18 @@ public class UIManager : SingletonMonoBehaviour<UIManager>
     /// </summary>
     public void OnPushGameStart()
     {
+        // =================================
+        // 7. 最後の仕上げをしよう！
+        //          ボタン押下時の効果音再生呼び出し処理 記述部
+        // =================================
+        // ↓↓↓ここから
+
+        // ↑↑↑ここまで
+
+#if false
         // 押下時のSEを再生する
         SoundManager.Instance.PlaySE((int)SoundManager.SE_LIST.CONFILM_SE);
+#endif
 
         // タイトル画面を非表示にして、ゲーム画面にする
         uiObjs[(int)CANVAS_LIST.TITLE].SetActive(false);
@@ -109,11 +119,20 @@ public class UIManager : SingletonMonoBehaviour<UIManager>
     /// </summary>
     public void OnPushTitleBack()
     {
+        // =================================
+        // 7. 最後の仕上げをしよう！
+        //          ボタン押下時の効果音再生呼び出し処理 記述部
+        // =================================
+        // ↓↓↓ここから
+
+        // ↑↑↑ここまで
+
+#if false
         // 押下時のSEを再生する
         SoundManager.Instance.PlaySE((int)SoundManager.SE_LIST.CONFILM_SE);
-
+# endif
         // ゲームクリア画面を非表示にして、タイトル画面にする
         Init();
     }
-    #endregion
+#endregion
 }

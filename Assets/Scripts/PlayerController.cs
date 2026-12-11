@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// プレイヤー制御クラス
+/// プレイヤー制御クラス <br/>
+/// UpdDate：2026/12/11
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : SingletonMonoBehaviour<PlayerController>
@@ -124,6 +125,17 @@ public class PlayerController : SingletonMonoBehaviour<PlayerController>
         _controller.Move(velocity * Time.deltaTime);
     }
 
+
+
+    // ======================================
+    // 5. キャラを動かしてみよう
+    //                                          移動入力を受け取る関数 記述部
+    // ======================================
+    // ↓↓↓ここから
+
+    // ↑↑↑ここまで
+
+#if false
     /// <summary>
     /// Input Systemから移動入力が送られてきた時に呼び出されるメソッド
     /// </summary>
@@ -133,6 +145,18 @@ public class PlayerController : SingletonMonoBehaviour<PlayerController>
         // Move Actionの入力値を取得
         moveInput = context.ReadValue<Vector2>();
     }
+#endif
+
+    // ======================================
+    // 6. ダイヤを取れるようにしてみよう！
+    // Mission 7-1 ダイヤを取ったときの音を鳴らそう！
+    // 7. 最後の仕上げをしよう！
+    //                                          当たり判定を検知する関数 記述部
+    // ======================================
+    // ↓↓↓ここから
+
+    // ↑↑↑ここまで
+
 
 #if false
     /// <summary>
@@ -144,6 +168,9 @@ public class PlayerController : SingletonMonoBehaviour<PlayerController>
         // 衝突したオブジェクトのTag名が「Diamond」だった場合
         if (other.CompareTag("Diamond"))
         {
+            // ログ確認
+            Debug.Log(other.gameObject.name + " / tag:" + other.tag);
+
             // ダイヤ取得
             if (DiamondCounter.Instance != null)
             {
@@ -170,38 +197,4 @@ public class PlayerController : SingletonMonoBehaviour<PlayerController>
         }
     }
 #endif
-
-
-    /// <summary>
-    /// 衝突検知用メソッド
-    /// </summary>
-    /// <param name="other"></param>
-    public void OnTriggerEnter(Collider other)
-    {
-        // 衝突したオブジェクトのTag名が「Diamond」だった場合
-        if (other.CompareTag("Diamond"))
-        {
-            // ログ確認
-            Debug.Log(other.gameObject.name + " / tag:" + other.tag);
-
-            // ダイヤ取得
-            if (DiamondCounter.Instance != null)
-            {
-                CurrentDiaCnt = DiamondCounter.Instance.DiamondCount(CurrentDiaCnt);
-            }
-
-            // UI更新
-            if (UIManager.Instance != null)
-            {
-                UIManager.Instance.UpdateDiaCountText(CurrentDiaCnt);
-            }
-
-            // ダイヤ取得時の効果音を再生する
-            SoundManager.Instance.PlaySE((int)SoundManager.SE_LIST.GET_SE);
-
-            // ダイヤを削除
-            Destroy(other.gameObject);
-        }
-    }
-
 }

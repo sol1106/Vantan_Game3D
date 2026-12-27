@@ -2,84 +2,75 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// ユーザーインターフェース(UI)管理クラス
+/// ユーザーインターフェース(UI)管理クラス<br/>
+/// UpdDate：2026/12/26
 /// </summary>
-public class UIManager : SingletonMonoBehaviour<UIManager>
-{
-    // ====================
+public class UIManager : SingletonMonoBehaviour<UIManager> {
+    // ======================================
+    //
     // Canvasリスト(列挙型)
-    // ====================
-    enum CANVAS_LIST
-    {
-        TITLE, GAME, RESULT
+    // ・ゲーム内で使用したい画面UIがあればここに追記
+    //
+    // ======================================
+    enum CANVAS_LIST {
+        TITLE,
+        GAME,
+        RESULT,
+        /* ここに追記 */
+        MAX
     }
 
     // ====================
-    // メンバ変数宣言部
+    //
+    // メンバ変数
+    //
     // ====================
-    [Header("UI画面"), SerializeField] GameObject[] uiObjs;       // UI画面
+    [Header("UI画面"), SerializeField] GameObject[] uiObjs;
+    [Header("アイテム取得数カウントUI"), SerializeField] Text ItemCount_textUI;
 
-    [SerializeField] Text diamondCount_textUI;       // ダイアモンド取得数カウントUI
 
+    // ====================
+    //
+    // メソッド
+    //
+    // ====================
+    /// <summary>
+    /// 初期化処理メソッド
+    /// </summary>
+    public void Init() {
+        // タイトル画面表示
+        DrawCanvas(CANVAS_LIST.TITLE);
+    }
 
     /// <summary>
-    /// 初期化を行うメソッド
+    /// UI画面の状態を初期化し任意の画面を表示するメソッド
     /// </summary>
-    public void Init()
-    {
-        if (GameManager.Instance.isDebug)
-        {
-            // ログ確認用
-            Debug.Log("[DEBUG] ゲームの初期化処理を開始します。");
-        }
-
-        // ゲームクリアフラグを初期化
-        GameManager.Instance.isGameClear = false;
-
+    void DrawCanvas(CANVAS_LIST canvas) {
         // 全てのCanvasを非表示にする
-        for (int i = 0; i < uiObjs.Length; i++)
-        {
-            uiObjs[i].SetActive(false);
-        }
-
-        // 画面をタイトル画面の状態にする
-        uiObjs[(int)CANVAS_LIST.TITLE].SetActive(true);
-
-        if (GameManager.Instance.isDebug)
-        {
-            // ログ確認用
-            Debug.Log("[DEBUG] ゲームの初期化処理が完了しました。");
-        }
+        for (int i = 0; i < uiObjs.Length; i++) uiObjs[i].SetActive(false);
+        // 任意の画面UIを表示する
+        uiObjs[(int)canvas].SetActive(true);
     }
 
     /// <summary>
     /// リザルト画面を表示するメソッド
     /// </summary>
-    public void DrawResultCanvas()
-    {
-        uiObjs[(int)CANVAS_LIST.GAME].SetActive(false);
-        uiObjs[(int)CANVAS_LIST.RESULT].SetActive(true);
-
-        if (GameManager.Instance.isDebug)
-        {
-            // ログ確認用
-            Debug.Log("[DEBUG] リザルト画面が表示されました。");
-        }
+    public void DrawResultCanvas() {
+        // リザルト画面表示
+        DrawCanvas(CANVAS_LIST.RESULT);
+        // ログ確認
+        if (GameManager.Instance.isDebug) Debug.Log("[DEBUG] リザルト画面が表示されました。");
     }
 
     /// <summary>
-    /// ダイヤ取得数UIの更新処理を行うメソッド
+    /// アイテム取得数UIの更新処理を行うメソッド
     /// </summary>
-    /// <param name="cnt">ダイヤ取得数</param>
-    public void UpdateDiaCountText(int cnt)
-    {
-        diamondCount_textUI.text = $"{cnt} / 10";
-
-        if (GameManager.Instance.isDebug)
-        {
-            // ログ確認用
-            Debug.Log("[DEBUG] ダイヤ取得数テキストUIが更新されました。");
-        }
+    /// <param name="cnt">アイテム取得数</param>
+    public void UpdateItemCountTxt(int cnt) {
+        // 「現在のアイテム所持数 / 目標数」
+        ItemCount_textUI.text = $"{cnt} / {GameManager.Instance.TargetItemCnt}";
+        // ログ確認
+        if (GameManager.Instance.isDebug) Debug.Log("[DEBUG] ダイヤ取得数テキストUIが更新されました。");
     }
 
     #region UIボタン押下時のメソッド
@@ -95,23 +86,16 @@ public class UIManager : SingletonMonoBehaviour<UIManager>
         // ↓↓↓ここから
 
         // ↑↑↑ここまで
-
 #if false
         // 押下時のSEを再生する
         SoundManager.Instance.PlaySE((int)SoundManager.SE_LIST.CONFILM_SE);
 #endif
-
-        // タイトル画面を非表示にして、ゲーム画面にする
-        uiObjs[(int)CANVAS_LIST.TITLE].SetActive(false);
-        uiObjs[(int)CANVAS_LIST.GAME].SetActive(true);
-
+        // ゲーム画面を表示
+        DrawCanvas(CANVAS_LIST.GAME);
         // ゲーム開始フラグをオンにする
         GameManager.Instance.isGame = true;
-        if (GameManager.Instance.isDebug)
-        {
-            // ログ確認用
-            Debug.Log("[DEBUG] ゲームが開始されました");
-        }
+        // ログ確認
+        if (GameManager.Instance.isDebug) Debug.Log("[DEBUG] ゲームが開始されました");
     }
 
     /// <summary>
@@ -126,7 +110,6 @@ public class UIManager : SingletonMonoBehaviour<UIManager>
         // ↓↓↓ここから
 
         // ↑↑↑ここまで
-
 #if false
         // 押下時のSEを再生する
         SoundManager.Instance.PlaySE((int)SoundManager.SE_LIST.CONFILM_SE);
